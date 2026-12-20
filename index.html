@@ -649,12 +649,13 @@
         <p class="card-joke">Пахнет припоем, а в комнате уже тепло, как в настоящей мастерской.</p>
         <audio id="solderingAudio" src="4.MP3" preload="auto" loop></audio>
       </div>
-      <div class="card">
+      <div class="card" id="enthusiasmCard">
         <span class="shine"></span>
         <div class="card-name">Достижение года</div>
         <div class="card-number">∞</div>
         <div class="card-unit">энтузиазма</div>
         <p class="card-joke">Бесконечный запас терпения, который не заканчивается даже после 256-го включения.</p>
+        <audio id="enthusiasmAudio" src="6.MP3" preload="auto" loop></audio>
       </div>
     </div>
   </section>
@@ -667,6 +668,7 @@
     <div class="laureate-name">Руслан</div>
     <div class="laureate-note">За выдающиеся достижения в масштабах одного человека.</div>
     <div class="laureate-line"></div>
+    <audio id="laureateAudio" src="7.MP3" preload="auto" loop></audio>
   </section>
 
   <!-- ЦЕЛИ -->
@@ -901,14 +903,16 @@
     }
   });
 
-  /* ====== ЗВУКИ ПРИ НАВЕДЕНИИ НА КАРТОЧКИ ====== */
+  /* ====== ЗВУКИ ПРИ НАВЕДЕНИИ НА БЛОКИ ====== */
   (function(){
     const pairs = [
-      ['tiktokCard',   'tiktokAudio',    1], // 300 часов в тиктоке → 1.MP3
-      ['booksCard',    'booksAudio',     2], // 2 книги → 2.MP3
-      ['moneyCard',    'moneyAudio',     3], // 1000 рублей → 3.MP3
-      ['solderingCard','solderingAudio', 4], // 256 паяльник → 4.MP3
-      ['warCard',      'warAudio',       5], // 40 часов War Thunder → 5.MP3
+      ['tiktokCard',     'tiktokAudio'],     // 300 часов в тиктоке → 1.MP3
+      ['booksCard',      'booksAudio'],      // 2 книги → 2.MP3
+      ['moneyCard',      'moneyAudio'],      // 1000 рублей → 3.MP3
+      ['solderingCard',  'solderingAudio'],  // 256 паяльник → 4.MP3
+      ['warCard',        'warAudio'],        // 40 часов War Thunder → 5.MP3
+      ['enthusiasmCard', 'enthusiasmAudio'], // ∞ энтузиазма → 6.MP3
+      ['laureate',       'laureateAudio'],   // Лауреат года → 7.MP3
     ];
 
     pairs.forEach(([cardId, audioId])=>{
@@ -933,7 +937,7 @@
         }catch(e){}
       });
 
-      // Тач: тап по карточке
+      // Тач: тап по блоку
       card.addEventListener('touchstart', ()=>{
         try{
           audio.currentTime = 0;
